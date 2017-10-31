@@ -1,20 +1,22 @@
 # Navdatareader User Manual
 
-*Navdatareader* is a command line tool that allows to create a SQLite navigation database for [Little Navmap](https://albar965.github.io/littlenavmap.html) from various sources which are FSX (all versions), Prepar3D (all versions), X-Plane 11 and Navigraph.
+*Navdatareader* is a command line tool that allows to create a full SQLite navigation database for [Little Navmap](https://albar965.github.io/littlenavmap.html) from various sources which are FSX (all versions), Prepar3D (all versions), X-Plane 11 and Navigraph.
 
-The tools allows detailed configuration of included content as well as simple validation and reporting mechanisms.
+The tool allows detailed configuration of included content as well as simple validation and reporting mechanisms.
 
 ## Command Line Options
 
 Usage: `navdatareader [options]`
 
-### -h, --help                               
+### -h, --help                             
+  
 Displays a brief help for the command line options.
 
 ### -v, --version                            
+
 Displays version and revision information about the program.
 
-### -f, --flight-simulator
+### -f, --flight-simulator <type>
 
 Required option. Flight simulator type or other data source. Valid values are:
 
@@ -22,30 +24,31 @@ Required option. Flight simulator type or other data source. Valid values are:
 * `FSXSE`: Flight Simulator - Steam Edition.
 * `P3DV2`: Lockheed Martin Prepar3D v2
 * `P3DV3`: Lockheed Martin Prepar3D v3
-* `P3DV4`: : Lockheed Martin Prepar3D v4 and version 4.1.
-* `XP11`: Laminar Research X-Plane 11.
+* `P3DV4`: Lockheed Martin Prepar3D v4 and version 4.1.
+* `XP11`: X-Plane 11.
 * `DFD`: A SQLite database containing navigation data.
 
-### -s, --scenery <scenery>
+### -s, --scenery <scenery.cfg file>
 
 Optional FSX or Prepar3D `Scenery.cfg` file. The location of this files is automatically determined by registry entries if not given.
 
-### -b, --basepath
+### -b, --basepath <base path>
 
 Required option for X-Plane data compilation.
+
 Optional FSX or Prepar3D base path for BGL files. This path is automatically determined by registry entries if not given.
  
-### -d, --source-database
+### -d, --source-database <database>
 
 Required option for a DFD based compilation. Path and name of an extended DFD database.
 
-### -o, --output                    
+### -o, --output <database file>                    
 
 Output Sqlite database filename. The default is `navdata.sqlite` in the current directory.
 
-### -c, --config
+### -c, --config <configuration file>
 
-Extended configuration file for Navdatareader. Default is to use integrated `navdatareader.cfg`.
+Extended configuration file for Navdatareader. Default is to use built-in `navdatareader.cfg`.
 
 ## Examples
 
@@ -75,6 +78,8 @@ Log file names are rolled on each execution of the program. A maximum of five lo
 ### Navdatareader Configuration
 
 This configuration file (option `-c`) allows an in-depth configuration of the included features. Note that not all features/filters are available for all simulator/source types.
+
+This file is normally only needed for debugging or development purposes.
 
 The file is Ini-style and all options are commented.
 
