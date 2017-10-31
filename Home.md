@@ -8,15 +8,15 @@ The tool allows detailed configuration of included content as well as simple val
 
 Usage: `navdatareader [options]`
 
-### -h, --help                             
-  
+### -h, --help
+
 Displays a brief help for the command line options.
 
-### -v, --version                            
+### -v, --version
 
 Displays version and revision information about the program.
 
-### -f, --flight-simulator <type>
+### -f, --flight-simulator *type*
 
 Required option. Flight simulator type or other data source. Valid values are:
 
@@ -28,25 +28,25 @@ Required option. Flight simulator type or other data source. Valid values are:
 * `XP11`: X-Plane 11.
 * `DFD`: A SQLite database containing navigation data.
 
-### -s, --scenery <scenery.cfg file>
+### -s, --scenery *scenery.cfg file*
 
 Optional FSX or Prepar3D `Scenery.cfg` file. The location of this files is automatically determined by registry entries if not given.
 
-### -b, --basepath <base path>
+### -b, --basepath *base path*
 
 Required option for X-Plane data compilation.
 
 Optional FSX or Prepar3D base path for BGL files. This path is automatically determined by registry entries if not given.
- 
-### -d, --source-database <database>
+
+### -d, --source-database *database*
 
 Required option for a DFD based compilation. Path and name of an extended DFD database.
 
-### -o, --output <database file>                    
+### -o, --output *database file*
 
 Output Sqlite database filename. The default is `navdata.sqlite` in the current directory.
 
-### -c, --config <configuration file>
+### -c, --config *configuration file*
 
 Extended configuration file for Navdatareader. Default is to use built-in `navdatareader.cfg`.
 
@@ -137,39 +137,6 @@ The file is Ini-style and all options are commented.
     [BasicValidationTables]
     airport=13000
     airport_file=0
-    airport_large=2000
-    airport_medium=7000
-    airway=60000
-    approach=21000
-    approach_leg=124000
-    apron=0
-    apron_light=0
-    bgl_file=1
-    boundary=10000
-    com=10000
-    delete_airport=0
-    fence=0
-    helipad=0
-    ils=3400
-    magdecl=1
-    marker=1500
-    metadata=1
-    nav_search=110000
-    ndb=4000
-    parking=0
-    route_edge_airway=60000
-    route_edge_radio=200000
-    route_node_airway=28000
-    route_node_radio=9000
-    runway=17000
-    runway_end=30000
-    scenery_area=1
-    start=0
-    taxi_path=0
-    transition=50000
-    transition_leg=140000
-    vor=4000
-    waypoint=100000
 
     [Filter]
     # Not all filters are applied to the X-Plane compilation and none to the DFD compilation.
@@ -213,3 +180,27 @@ The file is Ini-style and all options are commented.
     # Filters that define if an airport is defined as addon or not
     IncludeAddonPathFilter=
     ExcludeAddonPathFilter=Scenery/*
+
+
+## Links
+
+The source code for this application is available at Github:
+
+* [atools](https://github.com/albar965/atools)
+* [navdatareader](https://github.com/albar965/navdatareader)
+
+The manual is available online: 
+
+[Navdatareader User Manual](https://github.com/albar965/navdatareader/wiki)
+
+## License {#license}
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this program. If not, see [http://www.gnu.org/licenses](http://www.gnu.org/licenses/).
+
+----
+
+Last updated 2017-10-31T23:19+01:00
