@@ -189,11 +189,11 @@ The source code for this application is available at Github:
 * [atools](https://github.com/albar965/atools)
 * [navdatareader](https://github.com/albar965/navdatareader)
 
-The manual is available online: 
+The manual is available online:
 
 [Navdatareader User Manual](https://github.com/albar965/navdatareader/wiki)
 
-## License {#license}
+## License
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
