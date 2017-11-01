@@ -134,7 +134,7 @@ Read X-Plane scenery data from `C:\My Programs\X-Plane 11` and write the *Little
 
 Read a DFD SQLite database and write the *Little Navmap* database to `D:\Output Data\Little Navmap\navdata-1611.sqlite`:
 
-`navdatareader -f DFD -b "C:\Input Data\dfd1611.sqlite" -o "D:\Output Data\Little Navmap\navdata-1611.sqlite"`
+`navdatareader -f DFD -d "C:\Input Data\dfd1611.sqlite" -o "D:\Output Data\Little Navmap\navdata-1611.sqlite"`
 
 
 ## Files
