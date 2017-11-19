@@ -1,25 +1,40 @@
 # Navdatareader User Manual
 
-*Navdatareader* is a command line tool that allows to create a full SQLite navigation database for [Little Navmap](https://albar965.github.io/littlenavmap.html) from various sources which are FSX (all versions), Prepar3D (all versions), X-Plane 11 and Navigraph.
+*Navdatareader* is a command line tool that allows to create a full SQLite navigation database for
+[Little Navmap](https://albar965.github.io/littlenavmap.html) from various sources which are FSX
+(all versions), Prepar3D (all versions), X-Plane 11 and Navigraph.
 
-The tool allows detailed configuration of included content as well as simple validation and reporting mechanisms.
+The tool allows detailed configuration of included content as well as simple validation and
+reporting mechanisms.
 
 See also the chapters
 [Files](https://albar965.gitbooks.io/little-navmap-user-manual/content/en/FILES.html) and
-[Load Scenery Library Dialog](https://albar965.gitbooks.io/little-navmap-user-manual/content/en/SCENERY.html) in the *Little Navmap* manual for more information.
+[Load Scenery Library
+Dialog](https://albar965.gitbooks.io/little-navmap-user-manual/content/en/SCENERY.html) in the
+*Little Navmap* manual for more information.
 
 ## General
-Loading a scenery library can take from 2 to 5 minutes depending on your setup and amount of scenery add-ons. You can speed this up by excluding directories containing neither airport nor navigation data in the `navdatareader.cfg` configuration file.
 
-All airports that are not located in the default `Scenery` directory of FSX/P3D or are located in the `Custom Scenery` directory of X-Plane are considered add-on airports and will be marked appropriately. Directories can be excluded from this behavior in the `navdatareader.cfg` configuration file. This can be useful if add-ons only correct airport elevation and these airports should not be marked as add-on airports.
+Loading a scenery library can take from 2 to 5 minutes depending on your setup and amount of
+scenery add-ons. You can speed this up by excluding directories containing neither airport nor
+navigation data in the `navdatareader.cfg` configuration file.
+
+All airports that are not located in the default `Scenery` directory of FSX/P3D or are located in
+the `Custom Scenery` directory of X-Plane are considered add-on airports and will be marked
+appropriately. Directories can be excluded from this behavior in the `navdatareader.cfg`
+configuration file. This can be useful if add-ons only correct airport elevation and these airports
+should not be marked as add-on airports.
 
 ### FSX and Prepar3D Navdata
 
-All scenery directories and all BGL files referenced in the `scenery.cfg` file will be scanned for airport, navdata and airspaces. This includes stock, add-on data and navdata updates.
+All scenery directories and all BGL files referenced in the `scenery.cfg` file will be scanned for
+airport, navdata and airspaces. This includes stock, add-on data and navdata updates.
 
 ### X-Plane Airports and Navdata
 
-The *Navdatareader* reads airport and navaid data from X-Plane's `*.dat` files. To check a version of a file you can open it in a text editor that is capable of dealing with large files. The first lines of the file will look like:
+The *Navdatareader* reads airport and navaid data from X-Plane's `*.dat` files. To check a version
+of a file you can open it in a text editor that is capable of dealing with large files. The first
+lines of the file will look like:
 
 ```
 A
@@ -32,33 +47,64 @@ The first number in the second line is the file version which is `1100` in the e
 
 The *Navdatareader* can read the following X-Plane scenery files:
 
-* **Airports (**`apt.dat`**):** Version 850 up to 1100. This covers X-Plane 10 airports and older add-on scenery. Newer files than 1100 might work but are not tested.
-* **Navdata (**`earth_awy.dat`**, **`earth_fix.dat`** and **`earth_nav.dat`**):** Version 850 up to 1100. This excludes X-Plane 10 navdata files. Newer files than 1100 might work but are not tested. 
+* **Airports (**`apt.dat`**):** Version 850 up to 1100. This covers X-Plane 10 airports and older
+add-on scenery. Newer files than 1100 might work but are not tested.
+* **Navdata (**`earth_awy.dat`**, **`earth_fix.dat`** and **`earth_nav.dat`**):** Version 850 up to
+1100. This excludes X-Plane 10 navdata files. Newer files than 1100 might work but are not tested.
 * **Procedures (**`ICAO.dat`** in the **`CIFP` **directory):** All procedures from X-Plane 11.
-* **Airspaces (**`*.txt`**):** The included `usa.txt` and all files in OpenAir format. See next chapter for more information.
+* **Airspaces (**`*.txt`**):** The included `usa.txt` and all files in OpenAir format. See next
+chapter for more information.
 
-Additionally the files `user_fix.dat` and `user_nav.dat` in the X-Plane directory `Custom Data` are read.
+Additionally the files `user_fix.dat` and `user_nav.dat` in the X-Plane directory `Custom Data` are
+read.
 
-All files in [OpenAir airspace format](http://www.winpilot.com/UsersGuide/UserAirspace.asp) will be loaded when reading the X-Plane scenery library too. 
+All files in [OpenAir airspace format](http://www.winpilot.com/UsersGuide/UserAirspace.asp) will be
+loaded when reading the X-Plane scenery library too.
 
-You can also copy airspaces from a present FSX or Prepar3D database if you own these simulators. See [Copy Airspaces to X-Plane Database](MENUS.md#copy-airspaces-to-xplane).
+You can also copy airspaces from a present FSX or Prepar3D database if you own these simulators.
+See [Copy Airspaces to X-Plane Database](MENUS.md#copy-airspaces-to-xplane).
 
-Note that airspace files can have errors which may prevent the loading of an airspace file. These hard errors are reported after loading the scenery library. Other errors only affecting single airspaces or the geometry are reported in the log file only.
+Note that airspace files can have errors which may prevent the loading of an airspace file. These
+hard errors are reported after loading the scenery library. Other errors only affecting single
+airspaces or the geometry are reported in the log file only.
 
-X-Plane 11 comes with a single airspace file that can be found in `YOUR_XPLANE_DIRECTORY/Resources/default data/airspaces/usa.txt`.
-Additional airspace files can be downloaded from the [OpenAirspace Directory](http://www.winpilot.com/openair/index.asp), [Soaring Services](http://soaringweb.org/), [openAIP](https://www.openaip.net/) or [Luftraumdaten Deutschland](https://www.daec.de/fachbereiche/luftraum-flugbetrieb/luftraumdaten) for example.
+X-Plane 11 comes with a single airspace file that can be found in
+`YOUR_XPLANE_DIRECTORY/Resources/default data/airspaces/usa.txt`.
+Additional airspace files can be downloaded from the [OpenAirspace
+Directory](http://www.winpilot.com/openair/index.asp), [Soaring Services](http://soaringweb.org/),
+[openAIP](https://www.openaip.net/) or [Luftraumdaten
+Deutschland](https://www.daec.de/fachbereiche/luftraum-flugbetrieb/luftraumdaten) for example.
 
-Airspace files must have a `.txt` extension and are loaded from the following directories by the *Navdatareader*:
+Airspace files must have a `.txt` extension and are loaded from the following directories by the
+*Navdatareader*:
 
 * `YOUR_XPLANE_DIRECTORY/Resources/default data/airspaces`
 * `YOUR_XPLANE_DIRECTORY/Custom Data/Airspaces`
-* `YOUR_ACCOUNT_NAME/Documents/Little Navmap/X-Plane Airspaces` where `Documents` is the documents directory in your language.
+* `YOUR_ACCOUNT_NAME/Documents/Little Navmap/X-Plane Airspaces` where `Documents` is the documents
+directory in your language.
 
-The files can be encoded in any [UTF](https://en.wikipedia.org/wiki/Unicode#UTF) format but must have a [BOM](https://en.wikipedia.org/wiki/Byte_order_mark) to be recognized properly. Otherwise Windows ANSI coding (`Windows-1252`) is used. Special characters like umlauts or accents are not displayed correctly in names if the encoding is not correct. All other functionality is unaffected.
+The files can be encoded in any [UTF](https://en.wikipedia.org/wiki/Unicode#UTF) format but must
+have a [BOM](https://en.wikipedia.org/wiki/Byte_order_mark) to be recognized properly. Otherwise
+Windows ANSI coding (`Windows-1252`) is used. Special characters like umlauts or accents are not
+displayed correctly in names if the encoding is not correct. All other functionality is unaffected.
 
-You can convert the files using any advanced editor like [Notepad++](https://notepad-plus-plus.org/) for example.
+You can convert the files using any advanced editor like
+[Notepad++](https://notepad-plus-plus.org/) for example.
 
-Airspaces will appear as duplicates in the map if an airspace file is found in more than one of these directories.
+Airspaces will appear as duplicates in the map if an airspace file is found in more than one of
+these directories.
+
+## Error Reporting
+
+A return value of `0` indicates a successful compilation.
+
+The program will stop with a message `*** Compilation failed` and the return value on the command
+line will be `1` if an error occurred during compilation.
+
+Check the log files `abarthel-navdata_reader.log` and/or `abarthel-navdata_reader-err.log` and look
+for messages of severity `WARN`, `CRIT` or `FATAL` in case of failure.
+
+See chapter `Files` below for information on log files.
 
 ## Command Line Options
 
@@ -86,13 +132,15 @@ Required option. Flight simulator type or other data source. Valid values are:
 
 ### -s, --scenery *scenery.cfg file*
 
-Optional FSX or Prepar3D `Scenery.cfg` file. The location of this files is automatically determined by registry entries if not given.
+Optional FSX or Prepar3D `Scenery.cfg` file. The location of this files is automatically determined
+by registry entries if not given.
 
 The typical locations of the `Scenery.cfg` for Windows 7/8/10 are:
 
 * **Flight Simulator X:** `C:\ProgramData\Microsoft\FSX\Scenery.cfg`
 * **Flight Simulator - Steam Edition:** `C:\ProgramData\Microsoft\FSX-SE\Scenery.cfg`
-* **Prepar3D v2:** `C:\Users\YOUR_ACCOUNT_NAME\AppData\Roaming\Lockheed Martin\Prepar3D v2\Scenery.cfg`
+* **Prepar3D v2:** `C:\Users\YOUR_ACCOUNT_NAME\AppData\Roaming\Lockheed Martin\Prepar3D
+v2\Scenery.cfg`
 * **Prepar3D v3:** `C:\ProgramData\Lockheed Martin\Prepar3D v3\Scenery.cfg`
 * **Prepar3D v4:** `C:\ProgramData\Lockheed Martin\Prepar3D v4\Scenery.cfg`
 
@@ -101,14 +149,17 @@ The typical locations of the `Scenery.cfg` for Windows 7/8/10 are:
 
 Required option for X-Plane data compilation. Optional for FSX/P3D and unused for DFD compilation.
 
-FSX or Prepar3D base path for BGL files. This path is automatically determined by registry entries if not given.
+FSX or Prepar3D base path for BGL files. This path is automatically determined by registry entries
+if not given.
 
 The X-Plane base path cannot be recognized automatically. You have to provide it using this option.
-On Windows that can be a path like `C:\Simulators\X-Plane 11` where the executable is `C:\Simulators\X-Plane 11\X-Plane.exe`.
+On Windows that can be a path like `C:\Simulators\X-Plane 11` where the executable is
+`C:\Simulators\X-Plane 11\X-Plane.exe`.
 
 ### -d, --source-database *database*
 
-Required option for a DFD based compilation. Path and name of an extended DFD database. Unused by other compilation types.
+Required option for a DFD based compilation. Path and name of an extended DFD database. Unused by
+other compilation types.
 
 ### -o, --output *database file*
 
@@ -116,32 +167,40 @@ Optional output Sqlite database filename. The default is `navdata.sqlite` in the
 
 ### -c, --config *configuration file*
 
-Optional. Extended configuration file for the *Navdatareader*. Default is to use built-in `navdatareader.cfg`.
+Optional. Extended configuration file for the *Navdatareader*. Default is to use built-in
+`navdatareader.cfg`.
 
 ## Examples
 
-Read a FSX scenery database from the default places which are determined by the registry entries of FSX and write the *Little Navmap* database to `navdata.sqlite` in the current directory:
+Read a FSX scenery database from the default places which are determined by the registry entries of
+FSX and write the *Little Navmap* database to `navdata.sqlite` in the current directory:
 
 `navdatareader -f FSX`
 
-Read a Prepar3D version 4 database from non standard places. A Prepar3D installation is not needed in this case. The scenery database files are sufficient. The *Little Navmap* database is written to `navdata.sqlite` in the current directory:
+Read a Prepar3D version 4 database from non standard places. A Prepar3D installation is not needed
+in this case. The scenery database files are sufficient. The *Little Navmap* database is written to
+`navdata.sqlite` in the current directory:
 
 `navdatareader -f P3DV4 -b C:\Simulators\P3DV4 -s C:\ProgramData\P3DV4\Scenery.CFG`
 
-Read X-Plane scenery data from `C:\My Programs\X-Plane 11` and write the *Little Navmap* database to `D:\navdata-xp11.sqlite`:
+Read X-Plane scenery data from `C:\My Programs\X-Plane 11` and write the *Little Navmap* database
+to `D:\navdata-xp11.sqlite`:
 
 `navdatareader -f XP11 -b "C:\My Programs\X-Plane 11" -o D:\navdata-xp11.sqlite`
 
-Read a DFD SQLite database and write the *Little Navmap* database to `D:\Output Data\Little Navmap\navdata-1611.sqlite`:
+Read a DFD SQLite database and write the *Little Navmap* database to `D:\Output Data\Little
+Navmap\navdata-1611.sqlite`:
 
-`navdatareader -f DFD -d "C:\Input Data\dfd1611.sqlite" -o "D:\Output Data\Little Navmap\navdata-1611.sqlite"`
+`navdatareader -f DFD -d "C:\Input Data\dfd1611.sqlite" -o "D:\Output Data\Little
+Navmap\navdata-1611.sqlite"`
 
 
 ## Files
 
 ### Logs
 
-The program writes two log files into the current execution directory besides printing all log messages on the console:
+The program writes two log files into the current execution directory besides printing all log
+messages on the console:
 
 * `abarthel-navdata_reader.log`: Contains all messages.
 * `abarthel-navdata_reader-err.log`: Contains warning, critical and fatal messages only.
@@ -150,7 +209,8 @@ Log file names are rolled on each execution of the program. A maximum of two log
 
 ### Navdatareader Configuration
 
-This configuration file (option `-c`) allows an in-depth configuration of the included features. Note that not all features/filters are available for all simulator/source types.
+This configuration file (option `-c`) allows an in-depth configuration of the included features.
+Note that not all features/filters are available for all simulator/source types.
 
 This file is normally only needed for debugging or development purposes.
 
@@ -230,7 +290,8 @@ The file is Ini-style and all options are commented.
     # Exclude DEM, bridges and other scenery per default
     ExcludeFilenames=brx*,obx*,cvx*,dem*
 
-    # Filter files by path relative from scenery.cfg minus the scenery directory - only X-Plane and FSX/P3D
+    # Filter files by path relative from scenery.cfg minus the scenery directory - only X-Plane and
+FSX/P3D
     # Example: Addon Scenery/JetwayExclude/*,Scenery/0501/*,Scenery/0601/*
     IncludePathFilter=
     ExcludePathFilter=
@@ -240,12 +301,15 @@ The file is Ini-style and all options are commented.
     #EDVK EDXW
     ExcludeAirportIcaoFilter=
 
-    # Filter by object type. Some combinations of this can result in unexpected behavour  - only X-Plane and FSX/P3D
+    # Filter by object type. Some combinations of this can result in unexpected behavour  - only
+X-Plane and FSX/P3D
     # that is caused by the hierarchical dependency of objects. E.g. filtering out runways
     # will also remove approaches and ILS.
     # Possible values are:
-    # AIRPORT, RUNWAY, HELIPAD, START, APPROACH (and transitions), APPROACHLEG (and transition legs),
-    # COM, PARKING, ILS, VOR, NDB, WAYPOINT, AIRWAY, MARKER, APRON, APRON2, APRONLIGHT, FENCE, TAXIWAY, ROUTE,
+    # AIRPORT, RUNWAY, HELIPAD, START, APPROACH (and transitions), APPROACHLEG (and transition
+legs),
+    # COM, PARKING, ILS, VOR, NDB, WAYPOINT, AIRWAY, MARKER, APRON, APRON2, APRONLIGHT, FENCE,
+TAXIWAY, ROUTE,
     # GEOMETRY (apron and apron light geometry), BOUNDARY (airspaces)
     IncludeBglObjectFilter=
     ExcludeBglObjectFilter=FENCE,APRONLIGHT,APRON2,TAXIWAY_RUNWAY,VEHICLE
@@ -269,11 +333,16 @@ All manuals are also available online:
 
 ## License
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
 
-You should have received a copy of the GNU General Public License along with this program. If not, see [http://www.gnu.org/licenses](http://www.gnu.org/licenses/).
+You should have received a copy of the GNU General Public License along with this program. If not,
+see [http://www.gnu.org/licenses](http://www.gnu.org/licenses/).
 
 ----
 
