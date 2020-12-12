@@ -2,7 +2,7 @@
 
 *Navdatareader* is a command line tool that allows to create a full SQLite navigation database for
 [Little Navmap](https://albar965.github.io/littlenavmap.html) from various sources which are FSX
-(all versions), Prepar3D (all versions), X-Plane 11 and Navigraph.
+(all versions), Prepar3D (all versions), Microsoft Flight Simulator 2020, X-Plane 11 and Navigraph.
 
 The tool allows detailed configuration of included content as well as simple validation and
 reporting mechanisms.
@@ -29,6 +29,10 @@ should not be marked as add-on airports.
 
 All scenery directories and all BGL files referenced in the `scenery.cfg` file will be scanned for
 airport, navdata and airspaces. This includes stock, add-on data and navdata updates.
+
+### Microsoft Flight Simulator 2020
+
+The simulator is detected automatically. All airports from `Community`, `Official\*`, `Official\fs-base`, `Official\fs-base-nav` are read.
 
 ### X-Plane Airports and Navdata
 
@@ -126,7 +130,9 @@ Required option. Flight simulator type or other data source. Valid values are:
 * `FSXSE`: Flight Simulator - Steam Edition.
 * `P3DV2`: Lockheed Martin Prepar3D v2
 * `P3DV3`: Lockheed Martin Prepar3D v3
-* `P3DV4`: Lockheed Martin Prepar3D v4 and version 4.1.
+* `P3DV4`: Lockheed Martin Prepar3D v4
+* `P3DV5`: Lockheed Martin Prepar3D v5
+* `MSFS`: Microsoft Flight Simulator 2020
 * `XP11`: X-Plane 11.
 * `DFD`: A SQLite database containing navigation data.
 
@@ -147,10 +153,13 @@ v2\Scenery.cfg`
 
 ### -b, --basepath *base path*
 
-Required option for X-Plane data compilation. Optional for FSX/P3D and unused for DFD compilation.
+Required option for X-Plane data compilation. Optional for FSX, P3D and MSFS. Unused for DFD compilation.
 
 FSX or Prepar3D base path for BGL files. This path is automatically determined by registry entries
 if not given.
+
+For MSFS a path to the folders containing `Community` and `Official`.
+This is `...\Microsoft.FlightSimulator_8wekyb3d8bbwe\LocalCache\Packages`, for example.
 
 The X-Plane base path cannot be recognized automatically. You have to provide it using this option.
 On Windows that can be a path like `C:\Simulators\X-Plane 11` where the executable is
@@ -343,7 +352,3 @@ General Public License for more details.
 
 You should have received a copy of the GNU General Public License along with this program. If not,
 see [http://www.gnu.org/licenses](http://www.gnu.org/licenses/).
-
-----
-
-Last updated 2017-11-01T12:34+00:00
