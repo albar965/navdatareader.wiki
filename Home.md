@@ -2,15 +2,15 @@
 
 *Navdatareader* is a command line tool that allows to create a full SQLite navigation database for
 [Little Navmap](https://albar965.github.io/littlenavmap.html) from various sources which are FSX
-(all versions), Prepar3D (all versions), Microsoft Flight Simulator 2020, X-Plane 11 and Navigraph.
+(all versions), Prepar3D (all versions from v3 up), Microsoft Flight Simulator 2020, Microsoft Flight Simulator 2024, X-Plane 11, X-Plane 12 and Navigraph.
 
 The tool allows detailed configuration of included content as well as simple validation and
 reporting mechanisms.
 
 See also the chapters
-[Files](https://albar965.gitbooks.io/little-navmap-user-manual/content/en/FILES.html) and
+[Files](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/FILES.html) and
 [Load Scenery Library
-Dialog](https://albar965.gitbooks.io/little-navmap-user-manual/content/en/SCENERY.html) in the
+Dialog](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/SCENERY.html) in the
 *Little Navmap* manual for more information.
 
 ## General
@@ -21,7 +21,7 @@ navigation data in the `navdatareader.cfg` configuration file.
 
 All airports that are not located in the default `Scenery` directory of FSX/P3D or are located in
 the `Custom Scenery` directory of X-Plane are considered add-on airports and will be marked
-appropriately. Directories can be excluded from this behavior in the `navdatareader.cfg`
+appropriately. The same applies to MSFS airports in folder `Community`. Directories can be excluded from this behavior in the `navdatareader.cfg`
 configuration file. This can be useful if add-ons only correct airport elevation and these airports
 should not be marked as add-on airports.
 
@@ -33,6 +33,11 @@ airport, navdata and airspaces. This includes stock, add-on data and navdata upd
 ### Microsoft Flight Simulator 2020
 
 The simulator is detected automatically. All airports from `Community`, `Official\*`, `Official\fs-base`, `Official\fs-base-nav` are read.
+
+### Microsoft Flight Simulator 2024
+
+The simulator has to run to populate the database through SimConnect. Add-on airports cannot be detected. See 
+[FAQ - MSFS 2024 Scenery Library Limitations](https://albar965.github.io/littlenavmap-faq.html#problems-scenery-msfs24).
 
 ### X-Plane Airports and Navdata
 
@@ -51,11 +56,11 @@ The first number in the second line is the file version which is `1100` in the e
 
 The *Navdatareader* can read the following X-Plane scenery files:
 
-* **Airports (**`apt.dat`**):** Version 850 up to 1100. This covers X-Plane 10 airports and older
-add-on scenery. Newer files than 1100 might work but are not tested.
+* **Airports (**`apt.dat`**):** Version 850 up to 1200. This covers X-Plane 10 airports and older
+add-on scenery. Newer files than 1200 might work but are not tested.
 * **Navdata (**`earth_awy.dat`**, **`earth_fix.dat`** and **`earth_nav.dat`**):** Version 850 up to
-1100. This excludes X-Plane 10 navdata files. Newer files than 1100 might work but are not tested.
-* **Procedures (**`ICAO.dat`** in the **`CIFP` **directory):** All procedures from X-Plane 11.
+1200. This excludes X-Plane 10 navdata files. Newer files than 1200 might work but are not tested.
+* **Procedures (**`ICAO.dat`** in the **`CIFP` **directory):** All procedures from X-Plane 11 and X-Plane 12.
 * **Airspaces (**`*.txt`**):** The included `usa.txt` and all files in OpenAir format. See next
 chapter for more information.
 
@@ -65,14 +70,11 @@ read.
 All files in [OpenAir airspace format](http://www.winpilot.com/UsersGuide/UserAirspace.asp) will be
 loaded when reading the X-Plane scenery library too.
 
-You can also copy airspaces from a present FSX or Prepar3D database if you own these simulators.
-See [Copy Airspaces to X-Plane Database](MENUS.md#copy-airspaces-to-xplane).
-
 Note that airspace files can have errors which may prevent the loading of an airspace file. These
 hard errors are reported after loading the scenery library. Other errors only affecting single
 airspaces or the geometry are reported in the log file only.
 
-X-Plane 11 comes with a single airspace file that can be found in
+X-Plane comes with a single airspace file that can be found in
 `YOUR_XPLANE_DIRECTORY/Resources/default data/airspaces/usa.txt`.
 Additional airspace files can be downloaded from the [OpenAirspace
 Directory](http://www.winpilot.com/openair/index.asp), [Soaring Services](http://soaringweb.org/),
@@ -103,7 +105,7 @@ these directories.
 A return value of `0` indicates a successful compilation.
 
 The program will stop with a message `*** Compilation failed` and the return value on the command
-line will be `1` if an error occurred during compilation.
+line will be `1` if an error occurred during compilation. The database file will be renamed to include the word `BROKEN`.
 
 Check the log files `abarthel-navdata_reader.log` and/or `abarthel-navdata_reader-err.log` and look
 for messages of severity `WARN`, `CRIT` or `FATAL` in case of failure.
@@ -128,12 +130,13 @@ Required option. Flight simulator type or other data source. Valid values are:
 
 * `FSX`: Microsoft Flight Simulator X. SP2 or Acceleration.
 * `FSXSE`: Flight Simulator - Steam Edition.
-* `P3DV2`: Lockheed Martin Prepar3D v2
 * `P3DV3`: Lockheed Martin Prepar3D v3
 * `P3DV4`: Lockheed Martin Prepar3D v4
 * `P3DV5`: Lockheed Martin Prepar3D v5
 * `MSFS`: Microsoft Flight Simulator 2020
+* `MSFS24`: Microsoft Flight Simulator 2024
 * `XP11`: X-Plane 11.
+* `XP12`: X-Plane 12.
 * `DFD`: A SQLite database containing navigation data.
 
 ### -s, --scenery *scenery.cfg file*
@@ -145,8 +148,6 @@ The typical locations of the `Scenery.cfg` for Windows 7/8/10 are:
 
 * **Flight Simulator X:** `C:\ProgramData\Microsoft\FSX\Scenery.cfg`
 * **Flight Simulator - Steam Edition:** `C:\ProgramData\Microsoft\FSX-SE\Scenery.cfg`
-* **Prepar3D v2:** `C:\Users\YOUR_ACCOUNT_NAME\AppData\Roaming\Lockheed Martin\Prepar3D
-v2\Scenery.cfg`
 * **Prepar3D v3:** `C:\ProgramData\Lockheed Martin\Prepar3D v3\Scenery.cfg`
 * **Prepar3D v4:** `C:\ProgramData\Lockheed Martin\Prepar3D v4\Scenery.cfg`
 
@@ -338,7 +339,7 @@ The source code for this application is available at Github:
 All manuals are also available online:
 
 * [Navdatareader User Manual](https://github.com/albar965/navdatareader/wiki)
-* [Little Navmap User Manual](https://albar965.gitbooks.io/little-navmap-user-manual/content/en)
+* [Little Navmap User Manual](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/)
 
 ## License
 
